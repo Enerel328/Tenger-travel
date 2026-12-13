@@ -1,4 +1,4 @@
-# Тохиргоо уншиж, гадны сервисүүдтэй (Supabase, OpenAI) ярих нийтлэг хэсэг.
+# Тохиргоо уншиж, гадны сервисүүдтэй (Supabase) ярих нийтлэг хэсэг.
 #
 # Тохиргоог хаанаас уншдаг вэ:
 #   - Өөрийн компьютер дээр: .env файлаас
@@ -36,12 +36,10 @@ def setting(name):
 SUPABASE_URL = setting("SUPABASE_URL").rstrip("/")
 SUPABASE_ANON_KEY = setting("SUPABASE_ANON_KEY")      # Нийтийн хуудсанд (зөвхөн унших)
 SUPABASE_SECRET_KEY = setting("SUPABASE_SECRET_KEY")  # Админ хэсэгт (бүх эрхтэй)
-OPENAI_API_KEY = setting("OPENAI_API_KEY")
-CHIMEGE_TOKEN = setting("CHIMEGE_TOKEN")  # Яриаг текст болгох (заавал биш: байхгүй бол микрофон товч харагдахгүй)
 
 missing = [k for k, v in {
     "SUPABASE_URL": SUPABASE_URL, "SUPABASE_ANON_KEY": SUPABASE_ANON_KEY,
-    "SUPABASE_SECRET_KEY": SUPABASE_SECRET_KEY, "OPENAI_API_KEY": OPENAI_API_KEY,
+    "SUPABASE_SECRET_KEY": SUPABASE_SECRET_KEY,
 }.items() if not v]
 if missing:
     raise SystemExit("Дараах тохиргоо бөглөгдөөгүй байна (.env эсвэл серверийн Environment variables): "
